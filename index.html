@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉLÉGANCE STUDIO | Photographie & Vidéo - Dakar</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --card: #14141a;
+      --card-alt: #1b1b23;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: rgba(212, 175, 55, 0.25);
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 11, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.15rem; font-weight: 800; letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    nav { display: flex; gap: 14px; align-items: center; }
+    nav a { font-size: 0.85rem; color: var(--muted); transition: 0.2s; }
+    nav a:hover { color: var(--gold-light); }
+    .btn-admin {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold-light);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 75vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 20px;
+      background: linear-gradient(to bottom, rgba(11,11,14,0.65), rgba(11,11,14,0.96)),
+                  url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    }
+    .hero-content { max-width: 720px; }
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(212,175,55,0.1);
+      color: var(--gold-light); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15;
+      margin-bottom: 16px; letter-spacing: 0.5px;
+    }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #111; font-weight: 700; border: none; padding: 13px 24px;
+      border-radius: 10px; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-outline {
+      background: rgba(255,255,255,0.04); color: var(--text);
+      border: 1px solid var(--border); padding: 13px 22px;
+      border-radius: 10px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+    }
+
+    /* SECTIONS */
+    section { max-width: 1120px; margin: 0 auto; padding: 60px 20px; }
+    .sec-title {
+      text-align: center; font-size: 1.85rem; font-weight: 800; letter-spacing: 1px;
+      color: var(--gold-light); margin-bottom: 8px; text-transform: uppercase;
+    }
+    .sec-sub { text-align: center; color: var(--muted); margin-bottom: 36px; font-size: 0.95rem; }
+
+    /* FILTRES & GALERIE */
+    .filters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.85rem; cursor: pointer; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold); color: #111; font-weight: 700; border-color: var(--gold);
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+    }
+    .photo-card {
+      position: relative; border-radius: 14px; overflow: hidden; background: var(--card);
+      border: 1px solid var(--border); aspect-ratio: 4/5;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: 0.3s; }
+    .photo-card:hover img { transform: scale(1.04); }
+    .photo-tag {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(11,11,14,0.82); color: var(--gold-light);
+      padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .photo-del {
+      position: absolute; top: 10px; right: 10px; background: rgba(239,68,68,0.9);
+      color: #fff; border: none; border-radius: 6px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer;
+    }
+
+    /* TARIFS */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;
+    }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .price-card.featured { border-color: var(--gold); box-shadow: 0 0 25px rgba(212,175,55,0.12); }
+    .price-card h3 { font-size: 1.2rem; color: var(--gold-light); margin-bottom: 8px; }
+    .price-val { font-size: 1.75rem; font-weight: 800; margin-bottom: 14px; }
+    .price-list { list-style: none; color: var(--muted); font-size: 0.9rem; margin-bottom: 22px; }
+    .price-list li { margin-bottom: 8px; padding-left: 16px; position: relative; }
+    .price-list li::before { content: "•"; color: var(--gold); position: absolute; left: 0; }
+
+    /* PAIEMENTS & YANGO & RESEAUX */
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px;
+    }
+    .info-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .info-box h3 { color: var(--gold-light); font-size: 1.1rem; margin-bottom: 12px; }
+    .pay-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card-alt); padding: 12px 14px; border-radius: 10px;
+      margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .pay-badges { display: flex; gap: 6px; margin-bottom: 12px; }
+    .pay-pill {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    }
+    .pill-wave { background: #1dc4ff; color: #062133; }
+    .pill-om { background: #ff7900; color: #fff; }
+    .copy-btn {
+      background: var(--gold); color: #111; border: none; padding: 5px 10px;
+      border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-yango {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: #fc3f1d; color: #fff; font-weight: 700; padding: 13px;
+      border-radius: 10px; margin-top: 12px; font-size: 0.95rem;
+    }
+    .socials-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+    }
+    .social-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--card-alt); border: 1px solid var(--border); padding: 11px;
+      border-radius: 10px; font-size: 0.88rem; font-weight: 600; transition: 0.2s;
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    /* FORMULAIRE RESERVATION */
+    .booking-box {
+      max-width: 620px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 28px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .form-control {
+      width: 100%; background: var(--card-alt); border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 0.95rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--gold); }
+
+    /* MODAL ADMIN */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--card); border: 1px solid var(--gold); border-radius: 18px;
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; padding: 24px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h2 { color: var(--gold-light); font-size: 1.2rem; letter-spacing: 1px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+    .admin-sec {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .admin-sec h3 {
+      color: var(--gold-light); font-size: 0.95rem; letter-spacing: 0.8px;
+      margin-bottom: 12px; text-transform: uppercase;
+    }
+    .res-item {
+      background: var(--card-alt); padding: 12px; border-radius: 8px;
+      margin-bottom: 8px; font-size: 0.88rem; border-left: 3px solid var(--gold);
+    }
+    .status-msg { font-size: 0.82rem; margin-top: 8px; color: var(--gold-light); }
+
+    footer {
+      text-align: center; padding: 30px 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">ÉLÉGANCE STUDIO</div>
+    <nav>
+      <a href="#galerie">Portfolio</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#infos">Paiement & Accès</a>
+      <a href="#reserver">Réserver</a>
+      <button class="btn-admin" onclick="openAdminModal()">Admin</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" id="heroSection">
+    <div class="hero-content">
+      <div class="badge">Dakar • Keur Massar Apix</div>
+      <h1>L'ART DE SUBLIMER VOTRE IMAGE AVEC ÉLÉGANCE</h1>
+      <p>Shootings Studio, Mariages, Séances à Domicile et Réalisations Vidéo Cinématiques de haute précision.</p>
+      <div class="hero-actions">
+        <a href="#reserver" class="btn-gold">Réserver une séance</a>
+        <a href="#galerie" class="btn-outline">Voir le portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <h2 class="sec-title">Portfolio & Réalisations</h2>
+    <p class="sec-sub">Découvrez nos clichés par univers</p>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterGallery('Tout', this)">Tout</button>
+      <button class="filter-btn" onclick="filterGallery('Mariage', this)">Mariage</button>
+      <button class="filter-btn" onclick="filterGallery('Studio', this)">Studio</button>
+      <button class="filter-btn" onclick="filterGallery('Domicile', this)">Domicile</button>
+      <button class="filter-btn" onclick="filterGallery('Événementiel', this)">Événementiel</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- TARIFS -->
+  <section id="tarifs">
+    <h2 class="sec-title">Nos Formules & Tarifs</h2>
+    <p class="sec-sub">Des prestations sur mesure adaptées à vos projets</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <h3>Séance Studio</h3>
+          <div class="price-val" id="dispPriceStudio">25 000 FCFA</div>
+          <ul class="price-list">
+            <li>Shooting professionnel en studio équipé</li>
+            <li>10 photos retouchées haute définition</li>
+            <li>2 tenues au choix</li>
+            <li>Livraison numérique rapide</li>
+          </ul>
+        </div>
+        <button class="btn-gold" onclick="selectFormula('Séance Studio')">Choisir Studio</button>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <h3>Mariage & Événementiel</h3>
+          <div class="price-val" id="dispPriceMariage">150 000 FCFA</div>
+          <ul class="price-list">
+            <li>Couverture photo & vidéo complète</li>
+            <li>Album numérique HD illimité</li>
+            <li>Teaser vidéo cinématique inclus</li>
+            <li>Équipe dédiée sur place</li>
+          </ul>
+        </div>
+        <button class="btn-gold" onclick="selectFormula('Mariage & Événementiel')">Choisir Mariage</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Shooting à Domicile</h3>
+          <div class="price-val" id="dispPriceDomicile">40 000 FCFA</div>
+          <ul class="price-list">
+            <li>Déplacement avec éclairage mobile</li>
+            <li>15 photos retouchées HD</li>
+            <li>Idéal famille, portrait & mode</li>
+            <li>Option Fast Pass (+10 000 FCFA)</li>
+          </ul>
+        </div>
+        <button class="btn-gold" onclick="selectFormula('Shooting à Domicile')">Choisir Domicile</button>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Vidéo Cinematic</h3>
+          <div class="price-val" id="dispPriceVideo">75 000 FCFA</div>
+          <ul class="price-list">
+            <li>Réalisation 4K stabilisée</li>
+            <li>Montage dynamique & étalonnage</li>
+            <li>Format Reels / TikTok / YouTube</li>
+            <li>Idéal clips, marques & événements</li>
+          </ul>
+        </div>
+        <button class="btn-gold" onclick="selectFormula('Vidéo Cinematic')">Choisir Vidéo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIEMENTS, YANGO & RESEAUX -->
+  <section id="infos">
+    <h2 class="sec-title">Moyens de Paiement & Accès Studio</h2>
+    <p class="sec-sub">Réservez votre créneau et rejoignez-nous facilement à Dakar</p>
+    <div class="info-grid">
+      <!-- Paiements -->
+      <div class="info-box">
+        <h3>Paiement Mobile (Acompte & Solde)</h3>
+        <div class="pay-badges">
+          <span class="pay-pill pill-wave">Wave</span>
+          <span class="pay-pill pill-om">Orange Money</span>
+        </div>
+        <div class="pay-row">
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted);">Numéro Principal</div>
+            <strong id="dispNum1">76 540 94 45</strong>
+          </div>
+          <button class="copy-btn" onclick="copyText('dispNum1')">Copier</button>
+        </div>
+        <div class="pay-row">
+          <div>
+            <div style="font-size:0.78rem; color:var(--muted);">Numéro Secondaire</div>
+            <strong id="dispNum2">78 101 25 64</strong>
+          </div>
+          <button class="copy-btn" onclick="copyText('dispNum2')">Copier</button>
+        </div>
+      </div>
+
+      <!-- Yango -->
+      <div class="info-box">
+        <h3>Venir au Studio (Yango Direct)</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+          Notre studio est situé à <strong>Keur Massar Apix, Dakar</strong>. Commandez votre course directement en un clic :
+        </p>
+        <a href="https://yango.com/fr_sn/" target="_blank" rel="noopener" class="btn-yango">
+          🚕 Commander un Yango vers le Studio
+        </a>
+      </div>
+
+      <!-- Réseaux Sociaux -->
+      <div class="info-box">
+        <h3>Suivez-nous & Contact Direct</h3>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;">
+          Retrouvez nos coulisses et échangez avec notre équipe :
+        </p>
+        <div class="socials-grid">
+          <a id="linkWhatsApp" href="https://wa.me/221765409445" target="_blank" class="social-btn">💬 WhatsApp</a>
+          <a id="linkInstagram" href="https://instagram.com" target="_blank" class="social-btn">📸 Instagram</a>
+          <a id="linkTikTok" href="https://tiktok.com" target="_blank" class="social-btn">🎵 TikTok</a>
+          <a id="linkSnapchat" href="https://snapchat.com" target="_blank" class="social-btn">👻 Snapchat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reserver">
+    <h2 class="sec-title">Réserver votre Shooting</h2>
+    <p class="sec-sub">Remplissez vos informations pour bloquer votre date</p>
+    <div class="booking-box">
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label>Nom complet</label>
+          <input type="text" id="clientName" class="form-control" placeholder="Ex: Fatou Diop" required />
+        </div>
+        <div class="form-group">
+          <label>Numéro WhatsApp / Téléphone</label>
+          <input type="tel" id="clientPhone" class="form-control" placeholder="Ex: 77 000 00 00" required />
+        </div>
+        <div class="form-group">
+          <label>Formule souhaitée</label>
+          <select id="clientFormula" class="form-control">
+            <option value="Séance Studio">Séance Studio</option>
+            <option value="Mariage & Événementiel">Mariage & Événementiel</option>
+            <option value="Shooting à Domicile">Shooting à Domicile</option>
+            <option value="Vidéo Cinematic">Vidéo Cinematic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date souhaitée</label>
+          <input type="date" id="clientDate" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label>Détails (Lieu, tenues, Fast Pass...)</label>
+          <textarea id="clientNotes" class="form-control" rows="3" placeholder="Précisez vos besoins..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%;">Confirmer et envoyer sur WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 ÉLÉGANCE STUDIO — Keur Massar Apix, Dakar • Wave / Orange Money : <span id="footNums">76 540 94 45 / 78 101 25 64</span></p>
+  </footer>
+
+  <!-- MODAL PIN ADMIN -->
+  <div class="modal-overlay" id="pinModal">
+    <div class="modal-card" style="max-width:380px; text-align:center;">
+      <div class="modal-head">
+        <h2>ACCÈS ADMIN</h2>
+        <button class="close-btn" onclick="closeModals()">×</button>
+      </div>
+      <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">Entrez votre code PIN administrateur</p>
+      <input type="password" id="pinInput" class="form-control" placeholder="••••" maxlength="6" style="text-align:center; font-size:1.4rem; letter-spacing:6px; margin-bottom:14px;" />
+      <button class="btn-gold" style="width:100%;" onclick="verifyPin()">Déverrouiller</button>
+      <div class="status-msg" id="pinError" style="color:var(--danger);"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DASHBOARD ADMIN -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>TABLEAU DE BORD ADMIN</h2>
+        <button class="close-btn" onclick="closeModals()">×</button>
+      </div>
+
+      <!-- 1. UPLOAD MULTIPLE -->
+      <div class="admin-sec">
+        <h3>1. Ajouter des photos au portfolio (En lot)</h3>
+        <div class="form-group">
+          <label>Catégorie de la série</label>
+          <select id="photoCategory" class="form-control">
+            <option value="Mariage">Mariage</option>
+            <option value="Studio">Studio</option>
+            <option value="Domicile">Domicile</option>
+            <option value="Événementiel">Événementiel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sélectionner une ou plusieurs photos (6-7 d'un coup)</label>
+          <input type="file" id="photoFiles" class="form-control" accept="image/*" multiple />
+        </div>
+        <button class="btn-gold" style="width:100%;" onclick="uploadBatchPhotos()">Publier les photos sélectionnées</button>
+        <div class="status-msg" id="uploadStatus"></div>
+      </div>
+
+      <!-- 2. SUPABASE -->
+      <div class="admin-sec">
+        <h3>2. Configuration Supabase (Stockage Cloud)</h3>
+        <div class="form-group">
+          <label>URL du projet Supabase</label>
+          <input type="url" id="sbUrl" class="form-control" placeholder="https://votre-projet.supabase.co" />
+        </div>
+        <div class="form-group">
+          <label>Clé publique (anon / publishable)</label>
+          <input type="text" id="sbKey" class="form-control" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+        </div>
+        <button class="btn-gold" style="width:100%;" onclick="saveSupabaseConfig()">Tester et enregistrer</button>
+        <div class="status-msg" id="sbStatus">Aucune source Supabase configurée.</div>
+      </div>
+
+      <!-- 3. RESERVATIONS -->
+      <div class="admin-sec">
+        <h3>3. Réservations Clients (<span id="resCount">0</span>)</h3>
+        <div id="reservationsList"><p style="color:var(--muted); font-size:0.85rem;">Aucune réservation enregistrée.</p></div>
+      </div>
+
+      <!-- 4. TARIFS, CONTACTS & RESEAUX -->
+      <div class="admin-sec">
+        <h3>4. Gestion des Tarifs, Paiements & Réseaux</h3>
+        <div class="form-group">
+          <label>Tarif Séance Studio</label>
+          <input type="text" id="inpPriceStudio" class="form-control" value="25 000 FCFA" />
+        </div>
+        <div class="form-group">
+          <label>Tarif Mariage & Événementiel</label>
+          <input type="text" id="inpPriceMariage" class="form-control" value="150 000 FCFA" />
+        </div>
+        <div class="form-group">
+          <label>Tarif Shooting à Domicile</label>
+          <input type="text" id="inpPriceDomicile" class="form-control" value="40 000 FCFA" />
+        </div>
+        <div class="form-group">
+          <label>Tarif Vidéo Cinematic</label>
+          <input type="text" id="inpPriceVideo" class="form-control" value="75 000 FCFA" />
+        </div>
+        <div class="form-group">
+          <label>Numéro Wave / OM Principal</label>
+          <input type="text" id="inpNum1" class="form-control" value="76 540 94 45" />
+        </div>
+        <div class="form-group">
+          <label>Numéro Wave / OM Secondaire</label>
+          <input type="text" id="inpNum2" class="form-control" value="78 101 25 64" />
+        </div>
+        <div class="form-group">
+          <label>Lien Instagram</label>
+          <input type="url" id="inpIg" class="form-control" value="https://instagram.com" />
+        </div>
+        <div class="form-group">
+          <label>Lien TikTok</label>
+          <input type="url" id="inpTt" class="form-control" value="https://tiktok.com" />
+        </div>
+        <div class="form-group">
+          <label>Lien Snapchat</label>
+          <input type="url" id="inpSnap" class="form-control" value="https://snapchat.com" />
+        </div>
+        <button class="btn-gold" style="width:100%;" onclick="saveSiteSettings()">Enregistrer les paramètres</button>
+        <div class="status-msg" id="settingsStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2026";
+    let isAdmin = false;
+    let currentFilter = "Tout";
+    let supabaseClient = null;
+
+    const defaultPhotos = [
+      { id: 1, category: "Mariage", url: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" },
+      { id: 2, category: "Studio", url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" },
+      { id: 3, category: "Domicile", url: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" },
+      { id: 4, category: "Événementiel", url: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    function getPhotos() {
+      const saved = localStorage.getItem("elegance_photos");
+      return saved ? JSON.parse(saved) : defaultPhotos;
+    }
+
+    function savePhotos(list) {
+      localStorage.setItem("elegance_photos", JSON.stringify(list));
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("galleryGrid");
+      const photos = getPhotos().filter(p => currentFilter === "Tout" || p.category === currentFilter);
+      grid.innerHTML = photos.map(p => `
+        <div class="photo-card">
+          <img src="${p.url}" alt="${p.category}" loading="lazy" />
+          <span class="photo-tag">${p.category}</span>
+          ${isAdmin ? `<button class="photo-del" onclick="deletePhoto(${p.id})">Supprimer</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function filterGallery(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderGallery();
+    }
+
+    function deletePhoto(id) {
+      const updated = getPhotos().filter(p => p.id !== id);
+      savePhotos(updated);
+    }
+
+    // COMPRESSION LEGERE + UPLOAD EN LOT
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 1000;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadBatchPhotos() {
+      const input = document.getElementById("photoFiles");
+      const cat = document.getElementById("photoCategory").value;
+      const status = document.getElementById("uploadStatus");
+      if (!input.files.length) {
+        status.textContent = "Sélectionne au moins une photo.";
+        return;
+      }
+      status.textContent = `Traitement de ${input.files.length} photo(s) en cours...`;
+      const current = getPhotos();
+      for (let i = 0; i < input.files.length; i++) {
+        const dataUrl = await compressImage(input.files[i]);
+        current.unshift({ id: Date.now() + i, category: cat, url: dataUrl });
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from("photos").insert([{ category: cat, url: dataUrl }]);
+          } catch (err) { console.warn("Supabase insert:", err); }
+        }
+      }
+      savePhotos(current);
+      status.textContent = `${input.files.length} photo(s) publiée(s) dans "${cat}" !`;
+      input.value = "";
+    }
+
+    // ADMIN PIN
+    function openAdminModal() {
+      if (isAdmin) {
+        document.getElementById("adminModal").classList.add("open");
+        loadReservations();
+      } else {
+        document.getElementById("pinModal").classList.add("open");
+        document.getElementById("pinInput").focus();
+      }
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === ADMIN_PIN) {
+        isAdmin = true;
+        document.getElementById("pinError").textContent = "";
+        document.getElementById("pinInput").value = "";
+        closeModals();
+        document.getElementById("adminModal").classList.add("open");
+        renderGallery();
+        loadReservations();
+      } else {
+        document.getElementById("pinError").textContent = "Code PIN incorrect.";
+      }
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("open"));
+    }
+
+    // RESERVATIONS
+    function selectFormula(name) {
+      document.getElementById("clientFormula").value = name;
+      document.getElementById("reserver").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const booking = {
+        id: Date.now(),
+        name: document.getElementById("clientName").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        formula: document.getElementById("clientFormula").value,
+        date: document.getElementById("clientDate").value,
+        notes: document.getElementById("clientNotes").value.trim()
+      };
+      const list = JSON.parse(localStorage.getItem("elegance_bookings") || "[]");
+      list.unshift(booking);
+      localStorage.setItem("elegance_bookings", JSON.stringify(list));
+
+      const num1 = document.getElementById("dispNum1").textContent.replace(/\s+/g, "");
+      const msg = encodeURIComponent(
+        `Bonjour ÉLÉGANCE STUDIO, je souhaite réserver :\n• Nom : ${booking.name}\n• Formule : ${booking.formula}\n• Date : ${booking.date}\n• Téléphone : ${booking.phone}\n• Détails : ${booking.notes || "Aucun"}`
+      );
+      window.open(`https://wa.me/221${num1}?text=${msg}`, "_blank");
+      e.target.reset();
+    }
+
+    function loadReservations() {
+      const list = JSON.parse(localStorage.getItem("elegance_bookings") || "[]");
+      document.getElementById("resCount").textContent = list.length;
+      const box = document.getElementById("reservationsList");
+      if (!list.length) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">Aucune réservation enregistrée.</p>`;
+        return;
+      }
+      box.innerHTML = list.map(r => `
+        <div class="res-item">
+          <strong>${r.name}</strong> (${r.phone})<br/>
+          Formule : <span style="color:var(--gold-light);">${r.formula}</span> • Date : ${r.date}<br/>
+          <small style="color:var(--muted);">${r.notes || ""}</small>
+        </div>
+      `).join("");
+    }
+
+    // PARAMETRES TARIFS & CONTACTS
+    function saveSiteSettings() {
+      const cfg = {
+        studio: document.getElementById("inpPriceStudio").value,
+        mariage: document.getElementById("inpPriceMariage").value,
+        domicile: document.getElementById("inpPriceDomicile").value,
+        video: document.getElementById("inpPriceVideo").value,
+        num1: document.getElementById("inpNum1").value,
+        num2: document.getElementById("inpNum2").value,
+        ig: document.getElementById("inpIg").value,
+        tt: document.getElementById("inpTt").value,
+        snap: document.getElementById("inpSnap").value
+      };
+      localStorage.setItem("elegance_settings", JSON.stringify(cfg));
+      applySettings();
+      document.getElementById("settingsStatus").textContent = "Paramètres enregistrés et mis à jour sur le site !";
+    }
+
+    function applySettings() {
+      const saved = localStorage.getItem("elegance_settings");
+      if (!saved) return;
+      const cfg = JSON.parse(saved);
+      document.getElementById("dispPriceStudio").textContent = cfg.studio;
+      document.getElementById("dispPriceMariage").textContent = cfg.mariage;
+      document.getElementById("dispPriceDomicile").textContent = cfg.domicile;
+      document.getElementById("dispPriceVideo").textContent = cfg.video;
+      document.getElementById("dispNum1").textContent = cfg.num1;
+      document.getElementById("dispNum2").textContent = cfg.num2;
+      document.getElementById("footNums").textContent = `${cfg.num1} / ${cfg.num2}`;
+      document.getElementById("linkWhatsApp").href = `https://wa.me/221${cfg.num1.replace(/\s+/g, "")}`;
+      document.getElementById("linkInstagram").href = cfg.ig;
+      document.getElementById("linkTikTok").href = cfg.tt;
+      document.getElementById("linkSnapchat").href = cfg.snap;
+
+      document.getElementById("inpPriceStudio").value = cfg.studio;
+      document.getElementById("inpPriceMariage").value = cfg.mariage;
+      document.getElementById("inpPriceDomicile").value = cfg.domicile;
+      document.getElementById("inpPriceVideo").value = cfg.video;
+      document.getElementById("inpNum1").value = cfg.num1;
+      document.getElementById("inpNum2").value = cfg.num2;
+      document.getElementById("inpIg").value = cfg.ig;
+      document.getElementById("inpTt").value = cfg.tt;
+      document.getElementById("inpSnap").value = cfg.snap;
+    }
+
+    // SUPABASE
+    async function saveSupabaseConfig() {
+      const url = document.getElementById("sbUrl").value.trim();
+      const key = document.getElementById("sbKey").value.trim();
+      const status = document.getElementById("sbStatus");
+      if (!url || !key) {
+        status.textContent = "Veuillez renseigner l'URL et la clé publique.";
+        return;
+      }
+      localStorage.setItem("elegance_sb", JSON.stringify({ url, key }));
+      initSupabase(url, key);
+      status.textContent = "Configuration Supabase enregistrée et active !";
+    }
+
+    async function initSupabase(url, key) {
+      try {
+        supabaseClient = window.supabase.createClient(url, key);
+        const { data } = await supabaseClient.from("photos").select("*").order("id", { ascending: false });
+        if (data && data.length) {
+          savePhotos(data);
+        }
+      } catch (e) { console.warn(e); }
+    }
+
+    function copyText(elId) {
+      const txt = document.getElementById(elId).textContent;
+      navigator.clipboard.writeText(txt);
+      alert("Numéro copié : " + txt);
+    }
+
+    // INIT
+    window.addEventListener("DOMContentLoaded", () => {
+      applySettings();
+      renderGallery();
+      const sb = localStorage.getItem("elegance_sb");
+      if (sb) {
+        const { url, key } = JSON.parse(sb);
+        document.getElementById("sbUrl").value = url;
+        document.getElementById("sbKey").value = key;
+        document.getElementById("sbStatus").textContent = "Source Supabase connectée.";
+        initSupabase(url, key);
+      }
+    });
+  </script>
+</body>
+</html>
