@@ -113,7 +113,7 @@
       <div class="text-center mb-14">
         <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Grille Officielle</span>
         <h2 class="text-3xl sm:text-4xl font-bold gold-text mt-1 mb-3">Tarification</h2>
-        <p class="text-zinc-400 text-sm sm:text-base">Choisissez votre formule selon le lieu et le nombre de photos retouchées</p>
+        <p class="text-zinc-400 text-sm sm:text-base">Appuyez directement sur le tarif de votre choix pour réserver</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -128,27 +128,35 @@
             <h3 class="text-2xl font-bold text-white mb-2">SHOOTING STUDIO</h3>
             <p class="text-zinc-400 text-xs mb-6">Éclairage professionnel, fonds variés & retouche haute définition.</p>
 
-            <ul class="space-y-3.5 text-sm">
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">3 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">4 000 FCFA</span>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <button type="button" onclick="selectFormula('Studio - 3 Photos (4 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">3 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">4 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">5 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">6 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Studio - 5 Photos (6 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">5 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">6 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-amber-500/40">
-                <span class="font-semibold text-white">10 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">12 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Studio - 10 Photos (12 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-amber-500/40 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-white">10 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">12 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">15 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">15 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Studio - 15 Photos (15 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">15 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">15 000 FCFA &rarr;</span>
+                </button>
               </li>
             </ul>
           </div>
 
-          <button onclick="selectFormula('Studio - 5 Photos (6 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
+          <button type="button" onclick="selectFormula('Studio - 5 Photos (6 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
             Réserver en Studio
           </button>
         </div>
@@ -164,27 +172,35 @@
             <h3 class="text-2xl font-bold text-white mb-2">SHOOTING DOMICILE</h3>
             <p class="text-zinc-400 text-xs mb-6">Nous venons chez vous avec notre matériel complet de studio mobile.</p>
 
-            <ul class="space-y-3.5 text-sm">
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">3 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">6 000 FCFA</span>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <button type="button" onclick="selectFormula('Domicile - 3 Photos (6 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">3 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">6 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">5 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">10 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Domicile - 5 Photos (10 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">5 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">10 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-amber-500/40">
-                <span class="font-semibold text-white">10 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">15 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Domicile - 10 Photos (15 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-amber-500/40 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-white">10 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">15 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <span class="font-semibold text-zinc-200">15 PHOTOS</span>
-                <span class="font-bold text-amber-400 text-base">20 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Domicile - 15 Photos (20 000 FCFA)')" class="w-full flex items-center justify-between p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <span class="font-semibold text-zinc-200">15 PHOTOS</span>
+                  <span class="font-bold text-amber-400 text-base">20 000 FCFA &rarr;</span>
+                </button>
               </li>
             </ul>
           </div>
 
-          <button onclick="selectFormula('Domicile - 5 Photos (10 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
+          <button type="button" onclick="selectFormula('Domicile - 5 Photos (10 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
             Réserver à Domicile
           </button>
         </div>
@@ -200,20 +216,24 @@
             <h3 class="text-2xl font-bold text-white mb-2">VIDÉO CINEMATIC</h3>
             <p class="text-zinc-400 text-xs mb-6">Cadrage stabilisé, transitions dynamiques et étalonnage cinéma.</p>
 
-            <ul class="space-y-3.5 text-sm">
-              <li class="flex items-center justify-between p-4 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                <div>
-                  <span class="font-bold text-zinc-100 block">FORMAT 30 SECONDES</span>
-                  <span class="text-xs text-zinc-400">Idéal Statut WhatsApp / Reels</span>
-                </div>
-                <span class="font-bold text-amber-400 text-base">5 000 FCFA</span>
+            <ul class="space-y-3 text-sm">
+              <li>
+                <button type="button" onclick="selectFormula('Vidéo Cinematic - 30s (5 000 FCFA)')" class="w-full flex items-center justify-between p-4 rounded-xl bg-zinc-900/90 border border-zinc-800 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <div>
+                    <span class="font-bold text-zinc-100 block">FORMAT 30 SECONDES</span>
+                    <span class="text-xs text-zinc-400">Idéal Statut WhatsApp / Reels</span>
+                  </div>
+                  <span class="font-bold text-amber-400 text-base">5 000 FCFA &rarr;</span>
+                </button>
               </li>
-              <li class="flex items-center justify-between p-4 rounded-xl bg-zinc-900/90 border border-amber-500/40">
-                <div>
-                  <span class="font-bold text-white block">FORMAT 1 MINUTE (1 MN)</span>
-                  <span class="text-xs text-zinc-400">Montage complet & musique</span>
-                </div>
-                <span class="font-bold text-amber-400 text-base">10 000 FCFA</span>
+              <li>
+                <button type="button" onclick="selectFormula('Vidéo Cinematic - 1 MN (10 000 FCFA)')" class="w-full flex items-center justify-between p-4 rounded-xl bg-zinc-900/90 border border-amber-500/40 hover:border-amber-400 active:scale-[0.99] transition text-left">
+                  <div>
+                    <span class="font-bold text-white block">FORMAT 1 MINUTE (1 MN)</span>
+                    <span class="text-xs text-zinc-400">Montage complet & musique</span>
+                  </div>
+                  <span class="font-bold text-amber-400 text-base">10 000 FCFA &rarr;</span>
+                </button>
               </li>
             </ul>
 
@@ -230,7 +250,7 @@
             </div>
           </div>
 
-          <button onclick="selectFormula('Vidéo Cinematic - 1 MN (10 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
+          <button type="button" onclick="selectFormula('Vidéo Cinematic - 1 MN (10 000 FCFA)')" class="mt-7 w-full gold-gradient text-black font-bold py-3 rounded-xl hover:opacity-90 transition text-sm">
             Réserver une Vidéo
           </button>
         </div>
@@ -243,7 +263,7 @@
     <div class="max-w-2xl mx-auto card-dark rounded-2xl p-6 sm:p-10 shadow-2xl">
       <div class="text-center mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2">Réserver une Séance</h2>
-        <p class="text-zinc-400 text-sm">Remplissez ce formulaire pour enregistrer votre créneau et confirmer par Wave / OM ou WhatsApp.</p>
+        <p class="text-zinc-400 text-sm">Remplissez ce formulaire pour enregistrer votre créneau et confirmer directement sur WhatsApp.</p>
       </div>
 
       <form id="booking-form" class="space-y-4">
@@ -265,7 +285,7 @@
 
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Formule choisie *</label>
-          <select id="client-formula" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-amber-400 focus:outline-none text-white text-sm">
+          <select id="client-formula" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-amber-500/40 focus:border-amber-400 focus:outline-none text-white text-sm font-medium">
             <optgroup label="SHOOTING STUDIO (Keur Massar Apix)">
               <option value="Studio - 3 Photos (4 000 FCFA)">Studio — 3 Photos (4 000 FCFA)</option>
               <option value="Studio - 5 Photos (6 000 FCFA)">Studio — 5 Photos (6 000 FCFA)</option>
@@ -291,23 +311,22 @@
         </div>
 
         <button type="submit" id="submit-booking-btn" class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 hover:opacity-95 transition text-sm">
-          Confirmer ma Réservation
+          Confirmer sur WhatsApp
         </button>
 
         <div id="booking-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs text-center space-y-3">
-          <p class="font-semibold text-sm">Votre réservation est bien enregistrée !</p>
-          <div class="flex flex-col sm:flex-row gap-2 justify-center">
-            <a id="whatsapp-direct-link" href="#" target="_top" class="inline-block px-5 py-2.5 rounded-lg bg-emerald-500 text-black font-bold">
-              1. Confirmer sur WhatsApp
-            </a>
-            <button type="button" onclick="payWithWave()" class="px-4 py-2.5 rounded-lg bg-[#1dc4ff] text-black font-bold">
-              2. Payer par Wave
+          <p class="font-semibold text-sm">Réservation enregistrée ! Si WhatsApp ne s'est pas ouvert, appuyez ci-dessous :</p>
+          <a id="whatsapp-direct-link" href="#" class="block w-full py-3 rounded-lg bg-emerald-500 text-black font-bold text-sm">
+            Confirmer sur WhatsApp
+          </a>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="payWithWave()" class="px-4 py-2 rounded-lg bg-[#1dc4ff] text-black font-bold">
+              Payer par Wave
             </button>
-            <button type="button" onclick="payWithOM()" class="px-4 py-2.5 rounded-lg bg-[#ff7900] text-black font-bold">
-              2. Payer par OM
+            <button type="button" onclick="payWithOM()" class="px-4 py-2 rounded-lg bg-[#ff7900] text-black font-bold">
+              Payer par OM
             </button>
           </div>
-          <p id="copy-toast" class="text-amber-300 font-semibold hidden"></p>
         </div>
       </form>
     </div>
@@ -454,6 +473,8 @@
           break;
         }
       }
+      select.classList.add('ring-2', 'ring-amber-400');
+      setTimeout(() => select.classList.remove('ring-2', 'ring-amber-400'), 1500);
       document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -531,11 +552,8 @@
       renderGallery(category);
     }
 
-    document.getElementById('booking-form').addEventListener('submit', async (e) => {
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = document.getElementById('submit-booking-btn');
-      btn.disabled = true;
-      btn.textContent = 'Enregistrement...';
 
       const payload = {
         name: document.getElementById('client-name').value.trim(),
@@ -554,19 +572,15 @@
         (payload.notes ? `• Détails : ${payload.notes}` : '')
       );
 
-      const waUniversalUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-      const waLink = document.getElementById('whatsapp-direct-link');
-      waLink.href = waUniversalUrl;
-
-      try {
-        await sb.from('bookings').insert([payload]);
-      } catch (err) {
-        console.error(err);
-      }
-
+      const directWhatsAppUrl = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${msg}`;
+      document.getElementById('whatsapp-direct-link').href = directWhatsAppUrl;
       document.getElementById('booking-feedback').classList.remove('hidden');
-      btn.disabled = false;
-      btn.textContent = 'Confirmer ma Réservation';
+
+      // Sauvegarde Supabase en arrière-plan sans bloquer l'ouverture de WhatsApp
+      sb.from('bookings').insert([payload]).then(() => {}).catch(() => {});
+
+      // Ouverture directe immédiate de l'application WhatsApp
+      window.location.href = directWhatsAppUrl;
     });
 
     function openAdminModal() {
