@@ -100,14 +100,14 @@
 
       <!-- Grille galerie -->
       <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <div class="col-span-full text-center py-12 text-zinc-500 text-sm" id="gallery-empty">
+        <div class="col-span-full text-center py-12 text-zinc-500 text-sm">
           Chargement des créations du studio...
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TARIFICATION EXACTE -->
+  <!-- TARIFICATION -->
   <section id="tarifs" class="py-20 px-4 bg-zinc-950 border-t border-zinc-900">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-14">
@@ -117,7 +117,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
         <!-- CARTE 1 : STUDIO -->
         <div class="card-dark rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
           <div>
@@ -228,7 +227,6 @@
             Réserver une Vidéo
           </button>
         </div>
-
       </div>
     </div>
   </section>
@@ -344,7 +342,7 @@
       <div id="admin-dashboard" class="hidden space-y-6">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
           <h3 class="text-lg font-bold gold-text">Gestion ÉLÉGANCE STUDIO</h3>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span id="supabase-badge" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
             Supabase Connecté
           </span>
         </div>
@@ -362,12 +360,20 @@
           <button onclick="uploadPhotos()" id="upload-btn" class="w-full gold-gradient text-black font-bold py-2.5 rounded-lg text-sm">
             Publier les photos sélectionnées
           </button>
-          <p id="upload-status" class="text-xs text-amber-400"></p>
+          <p id="upload-status" class="text-xs font-medium"></p>
         </div>
 
-        <!-- 2. Liste des réservations -->
+        <!-- 2. Photos publiées (Suppression possible) -->
         <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-          <h4 class="text-sm font-bold text-amber-400 uppercase">2. Réservations Clients (<span id="bookings-count">0</span>)</h4>
+          <h4 class="text-sm font-bold text-amber-400 uppercase">2. Photos publiées (<span id="admin-photos-count">0</span>)</h4>
+          <div id="admin-photos-list" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto">
+            <p class="col-span-full text-xs text-zinc-500">Aucune photo publiée.</p>
+          </div>
+        </div>
+
+        <!-- 3. Liste des réservations -->
+        <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
+          <h4 class="text-sm font-bold text-amber-400 uppercase">3. Réservations Clients (<span id="bookings-count">0</span>)</h4>
           <div id="bookings-list" class="space-y-2 max-h-64 overflow-y-auto text-xs text-zinc-300">
             <p class="text-zinc-500">Aucune réservation enregistrée.</p>
           </div>
@@ -377,7 +383,7 @@
   </div>
 
   <script>
-    // CONFIGURATION SUPABASE INTÉGRÉE EN DUR
+    // REMPLACE SUPABASE_KEY PAR TA CLÉ "anon public" (commençant par eyJ...) SI L'ERREUR INDIQUE INVALID API KEY
     const SUPABASE_URL = "https://poxycmjqdpdloutijeao.supabase.co";
     const SUPABASE_KEY = "sb_publishable_gzeLckTRk9w3xMF82Li-hg_x2AJ4hVU";
     const ADMIN_PIN = "2026";
@@ -386,7 +392,6 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let allPhotos = [];
 
-    // Sélection rapide d'une formule
     function selectFormula(formulaName) {
       const select = document.getElementById('client-formula');
       for (let i = 0; i < select.options.length; i++) {
@@ -398,7 +403,6 @@
       document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Charger les photos depuis Supabase
     async function loadGallery() {
       const grid = document.getElementById('gallery-grid');
       try {
@@ -410,9 +414,10 @@
         if (error) throw error;
         allPhotos = data || [];
         renderGallery('Tous');
+        renderAdminPhotos();
       } catch (err) {
         console.error(err);
-        grid.innerHTML = '<div class="col-span-full text-center py-8 text-zinc-500 text-xs">Ajoutez vos premières photos depuis l’espace Admin.</div>';
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-red-400 text-xs">Erreur de connexion Supabase : ${err.message}</div>`;
       }
     }
 
@@ -435,6 +440,32 @@
       `).join('');
     }
 
+    function renderAdminPhotos() {
+      const list = document.getElementById('admin-photos-list');
+      const count = document.getElementById('admin-photos-count');
+      if (!list || !count) return;
+      count.textContent = allPhotos.length;
+
+      if (!allPhotos.length) {
+        list.innerHTML = '<p class="col-span-full text-xs text-zinc-500">Aucune photo publiée.</p>';
+        return;
+      }
+
+      list.innerHTML = allPhotos.map(p => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border border-zinc-800">
+          <img src="${p.url}" class="w-full h-full object-cover" />
+          <button onclick="deletePhoto(${p.id})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
+            Suppr.
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function deletePhoto(id) {
+      const { error } = await sb.from('photos').delete().eq('id', id);
+      if (!error) await loadGallery();
+    }
+
     function filterGallery(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.textContent.trim() === category) {
@@ -446,7 +477,6 @@
       renderGallery(category);
     }
 
-    // Soumission réservation
     document.getElementById('booking-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('submit-booking-btn');
@@ -462,7 +492,8 @@
       };
 
       try {
-        await sb.from('bookings').insert([payload]);
+        const { error } = await sb.from('bookings').insert([payload]);
+        if (error) console.error(error);
       } catch (err) {
         console.error(err);
       }
@@ -484,7 +515,6 @@
       btn.textContent = 'Confirmer ma Réservation';
     });
 
-    // Fonctions Admin
     function openAdminModal() {
       document.getElementById('admin-modal').classList.remove('hidden');
     }
@@ -499,6 +529,7 @@
         document.getElementById('admin-login-screen').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
         loadBookings();
+        renderAdminPhotos();
       } else {
         document.getElementById('pin-error').classList.remove('hidden');
       }
@@ -511,27 +542,40 @@
       const btn = document.getElementById('upload-btn');
 
       if (!input.files.length) {
+        status.className = 'text-xs text-red-400';
         status.textContent = 'Sélectionnez au moins une photo.';
         return;
       }
 
       btn.disabled = true;
+      status.className = 'text-xs text-amber-400';
       status.textContent = 'Envoi en cours vers Supabase...';
 
       try {
-        for (const file of input.files) {
-          const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
-          const { error: uploadErr } = await sb.storage.from('portfolio').upload(fileName, file);
-          if (uploadErr) throw uploadErr;
+        for (let i = 0; i < input.files.length; i++) {
+          const file = input.files[i];
+          const ext = file.name.split('.').pop() || 'jpg';
+          const fileName = `${Date.now()}_${i}.${ext}`;
+
+          const { error: uploadErr } = await sb.storage
+            .from('portfolio')
+            .upload(fileName, file, { contentType: file.type || 'image/jpeg', upsert: true });
+          if (uploadErr) throw new Error('Storage : ' + uploadErr.message);
 
           const { data: urlData } = sb.storage.from('portfolio').getPublicUrl(fileName);
-          await sb.from('photos').insert([{ url: urlData.publicUrl, category }]);
+          const { error: dbErr } = await sb
+            .from('photos')
+            .insert([{ url: urlData.publicUrl, category }]);
+          if (dbErr) throw new Error('Base de données : ' + dbErr.message);
         }
+
+        status.className = 'text-xs text-emerald-400 font-semibold';
         status.textContent = 'Photos publiées avec succès !';
         input.value = '';
         await loadGallery();
       } catch (err) {
-        status.textContent = 'Erreur : ' + err.message;
+        status.className = 'text-xs text-red-400 font-semibold';
+        status.textContent = 'Échec : ' + err.message;
       } finally {
         btn.disabled = false;
       }
@@ -561,7 +605,6 @@
       }
     }
 
-    // Initialisation au chargement
     loadGallery();
   </script>
 </body>
