@@ -58,24 +58,29 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_60%)] pointer-events-none"></div>
+  <!-- HERO AVEC PHOTO DE COUVERTURE FONDUE MODIFIABLE EN ADMIN -->
+  <section class="relative pt-32 pb-24 sm:pt-40 sm:pb-32 px-4 overflow-hidden">
+    <!-- Image de couverture choisie dans l'Admin -->
+    <img id="hero-cover-img" src="" alt="Couverture ÉLÉGANCE STUDIO" class="hidden absolute inset-0 w-full h-full object-cover object-center opacity-35 transition-opacity duration-700 pointer-events-none" />
+    <!-- Dégradé fondu noir et doré par-dessus l'image -->
+    <div class="absolute inset-0 bg-gradient-to-b from-zinc-950/75 via-zinc-950/65 to-[#09090b] pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.18),transparent_65%)] pointer-events-none"></div>
+
     <div class="max-w-4xl mx-auto text-center relative z-10">
-      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-5">
+      <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-5 backdrop-blur-sm">
         Studio &bull; Domicile &bull; Cinématographie
       </span>
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6 drop-shadow">
         Sublimez chaque instant avec <span class="gold-text">ÉLÉGANCE STUDIO</span>
       </h1>
-      <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
+      <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto mb-9">
         Séances photo haute définition en studio à <strong>Keur Massar Apix</strong> ou directement à domicile, et réalisation de films et vidéos cinématiques.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#tarifs" class="w-full sm:w-auto gold-gradient text-black font-bold px-8 py-3.5 rounded-full shadow-xl shadow-amber-500/20 hover:scale-[1.02] transition">
           Voir la Tarification
         </a>
-        <a href="#cinema" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-zinc-700 hover:border-amber-400 text-zinc-200 font-semibold transition">
+        <a href="#cinema" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-zinc-950/70 backdrop-blur-sm border border-zinc-700 hover:border-amber-400 text-zinc-200 font-semibold transition">
           Voir les Vidéos Cinématiques
         </a>
       </div>
@@ -108,7 +113,7 @@
     </div>
   </section>
 
-  <!-- 2. NOUVELLE SECTION : RÉALISATIONS CINÉMATOGRAPHIQUES -->
+  <!-- 2. RÉALISATIONS CINÉMATOGRAPHIQUES -->
   <section id="cinema" class="py-20 px-4 bg-zinc-950/70 border-t border-amber-500/15">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-12">
@@ -456,7 +461,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
           <div>
             <h3 class="text-xl font-bold gold-text">Tableau de Bord — ÉLÉGANCE STUDIO</h3>
-            <p class="text-xs text-zinc-400">Gestion des réservations, photos et vidéos cinématiques</p>
+            <p class="text-xs text-zinc-400">Gestion des réservations, couverture, photos et vidéos cinématiques</p>
           </div>
           <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
             En ligne
@@ -489,7 +494,7 @@
             Réservations Clients
           </button>
           <button type="button" onclick="switchAdminTab('upload')" id="tab-btn-upload" class="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800">
-            + Ajouter Photos / Vidéos
+            + Ajouter Couverture / Photos / Vidéos
           </button>
           <button type="button" onclick="switchAdminTab('media')" id="tab-btn-media" class="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800">
             Gérer Photos &amp; Vidéos
@@ -503,12 +508,13 @@
           </div>
         </div>
 
-        <!-- ONGLET 2 : AJOUTER PHOTOS OU VIDÉOS CINÉMATIQUES -->
+        <!-- ONGLET 2 : AJOUTER COUVERTURE, PHOTOS OU VIDÉOS CINÉMATIQUES -->
         <div id="admin-tab-upload" class="hidden p-5 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-4">
-          <h4 class="text-sm font-bold text-amber-400 uppercase">Publier des Photos ou Vidéos Cinématiques</h4>
+          <h4 class="text-sm font-bold text-amber-400 uppercase">Publier Couverture, Photos ou Vidéos Cinématiques</h4>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Choisir la section / catégorie :</label>
+            <label class="block text-xs text-zinc-400 mb-1">Choisir l'emplacement :</label>
             <select id="upload-category" class="w-full px-3 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+              <option value="Cover">Photo de couverture (Arrière-plan fondu en haut du site)</option>
               <option value="Studio">Photo — Studio</option>
               <option value="Domicile">Photo — Domicile</option>
               <option value="Mariage">Photo — Mariage</option>
@@ -582,6 +588,18 @@
       document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
     }
 
+    function renderHeroCover() {
+      const coverImg = document.getElementById('hero-cover-img');
+      if (!coverImg) return;
+      const latestCover = allMedia.find(item => item.category === 'Cover' && !isVideoFile(item.url));
+      if (latestCover) {
+        coverImg.src = latestCover.url;
+        coverImg.classList.remove('hidden');
+      } else {
+        coverImg.classList.add('hidden');
+      }
+    }
+
     async function loadGallery() {
       const grid = document.getElementById('gallery-grid');
       const cinemaGrid = document.getElementById('cinema-grid');
@@ -593,6 +611,7 @@
 
         if (error) throw error;
         allMedia = data || [];
+        renderHeroCover();
         renderGallery('Tous');
         renderCinemaSection();
         renderAdminMedia();
@@ -606,7 +625,7 @@
 
     function renderGallery(category) {
       const grid = document.getElementById('gallery-grid');
-      const photosOnly = allMedia.filter(item => !isVideoFile(item.url) && item.category !== 'CinemaVideo');
+      const photosOnly = allMedia.filter(item => !isVideoFile(item.url) && item.category !== 'CinemaVideo' && item.category !== 'Cover');
       currentFilteredPhotos = category === 'Tous' ? photosOnly : photosOnly.filter(p => p.category === category);
 
       if (!currentFilteredPhotos.length) {
@@ -636,7 +655,7 @@
       if (!videos.length) {
         cinemaGrid.innerHTML = `
           <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-zinc-400 text-sm">
-            Aucune vidéo cinématique publiée pour le moment. Ajoutez vos réalisations depuis l'espace <strong>Admin &rarr; + Ajouter Photos / Vidéos</strong>.
+            Aucune vidéo cinématique publiée pour le moment. Ajoutez vos réalisations depuis l'espace <strong>Admin &rarr; + Ajouter Couverture / Photos / Vidéos</strong>.
           </div>
         `;
         return;
@@ -768,7 +787,7 @@
     }
 
     function updateAdminStats() {
-      const photosCount = allMedia.filter(m => !isVideoFile(m.url) && m.category !== 'CinemaVideo').length;
+      const photosCount = allMedia.filter(m => !isVideoFile(m.url) && m.category !== 'CinemaVideo' && m.category !== 'Cover').length;
       const videosCount = allMedia.filter(m => isVideoFile(m.url) || m.category === 'CinemaVideo').length;
       document.getElementById('stat-photos').textContent = photosCount;
       document.getElementById('stat-videos').textContent = videosCount;
@@ -785,11 +804,12 @@
 
       list.innerHTML = allMedia.map(item => {
         const isVid = isVideoFile(item.url) || item.category === 'CinemaVideo';
+        const label = item.category === 'Cover' ? 'COUVERTURE' : item.category;
         return `
           <div class="relative aspect-square rounded-xl overflow-hidden border border-zinc-800 bg-black">
             ${isVid
               ? `<video src="${item.url}" class="w-full h-full object-cover"></video><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-amber-500 text-black text-[9px] font-bold">VIDÉO</span>`
-              : `<img src="${item.url}" class="w-full h-full object-cover" /><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-400 text-[9px] font-bold">${item.category}</span>`
+              : `<img src="${item.url}" class="w-full h-full object-cover" /><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded ${item.category === 'Cover' ? 'bg-amber-500 text-black' : 'bg-black/80 text-amber-400'} text-[9px] font-bold">${label}</span>`
             }
             <button onclick="deletePhoto(${item.id})" class="absolute top-1.5 right-1.5 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-bold shadow">
               Suppr.
@@ -840,7 +860,9 @@
         }
 
         status.className = 'text-xs text-emerald-400 font-semibold';
-        status.textContent = 'Publication réussie !';
+        status.textContent = category === 'Cover'
+          ? 'Photo de couverture mise à jour !'
+          : 'Publication réussie !';
         input.value = '';
         await loadGallery();
       } catch (err) {
