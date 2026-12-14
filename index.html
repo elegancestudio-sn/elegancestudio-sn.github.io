@@ -37,11 +37,12 @@
   <!-- NAVIGATION -->
   <header class="fixed top-0 inset-x-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-amber-500/20">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="#" class="font-display text-xl sm:text-2xl font-bold tracking-wider gold-text">
+      <a href="#" class="font-display text-lg sm:text-2xl font-bold tracking-wider gold-text">
         ÉLÉGANCE STUDIO
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
-        <a href="#portfolio" class="hover:text-amber-400 transition">Portfolio</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#portfolio" class="hover:text-amber-400 transition">Photos</a>
+        <a href="#cinema" class="hover:text-amber-400 transition">Cinématographie</a>
         <a href="#tarifs" class="hover:text-amber-400 transition">Tarification</a>
         <a href="#reservation" class="hover:text-amber-400 transition">Réservation</a>
         <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
@@ -62,31 +63,31 @@
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.16),transparent_60%)] pointer-events-none"></div>
     <div class="max-w-4xl mx-auto text-center relative z-10">
       <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-5">
-        Studio &bull; Domicile &bull; Vidéo Cinematic
+        Studio &bull; Domicile &bull; Cinématographie
       </span>
       <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
         Sublimez chaque instant avec <span class="gold-text">ÉLÉGANCE STUDIO</span>
       </h1>
       <p class="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto mb-9">
-        Séances photo haute définition en studio à <strong>Keur Massar Apix</strong> ou directement à domicile, et réalisation de vidéos cinématiques professionnelles.
+        Séances photo haute définition en studio à <strong>Keur Massar Apix</strong> ou directement à domicile, et réalisation de films et vidéos cinématiques.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#tarifs" class="w-full sm:w-auto gold-gradient text-black font-bold px-8 py-3.5 rounded-full shadow-xl shadow-amber-500/20 hover:scale-[1.02] transition">
           Voir la Tarification
         </a>
-        <a href="#portfolio" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-zinc-700 hover:border-amber-400 text-zinc-200 font-semibold transition">
-          Découvrir le Portfolio
+        <a href="#cinema" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-zinc-700 hover:border-amber-400 text-zinc-200 font-semibold transition">
+          Voir les Vidéos Cinématiques
         </a>
       </div>
     </div>
   </section>
 
-  <!-- PORTFOLIO -->
+  <!-- 1. PORTFOLIO PHOTOS (CLIQUEZ POUR AGRANDIR) -->
   <section id="portfolio" class="py-16 px-4 border-t border-zinc-900">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-10">
-        <h2 class="text-3xl sm:text-4xl font-bold gold-text mb-3">Notre Portfolio</h2>
-        <p class="text-zinc-400 text-sm sm:text-base">Nos dernières réalisations en Studio, à Domicile et Événements</p>
+        <h2 class="text-3xl sm:text-4xl font-bold gold-text mb-3">Galerie Photos</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">Appuyez sur une photo pour l'agrandir en plein écran</p>
       </div>
 
       <!-- Filtres catégories -->
@@ -107,7 +108,28 @@
     </div>
   </section>
 
-  <!-- TARIFICATION -->
+  <!-- 2. NOUVELLE SECTION : RÉALISATIONS CINÉMATOGRAPHIQUES -->
+  <section id="cinema" class="py-20 px-4 bg-zinc-950/70 border-t border-amber-500/15">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/30 mb-3">
+          Production Vidéo &amp; Réalisation
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-bold gold-text mb-3">Réalisations Cinématographiques</h2>
+        <p class="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto">
+          Découvrez nos films de mariage, clips, reels et réalisations cinématiques tournés et montés en haute définition.
+        </p>
+      </div>
+
+      <div id="cinema-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-10 text-zinc-500 text-sm">
+          Chargement des réalisations vidéo...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TARIFICATION -->
   <section id="tarifs" class="py-20 px-4 bg-zinc-950 border-t border-zinc-900">
     <div class="max-w-6xl mx-auto">
       <div class="text-center mb-14">
@@ -126,7 +148,7 @@
               </span>
             </div>
             <h3 class="text-2xl font-bold text-white mb-2">SHOOTING STUDIO</h3>
-            <p class="text-zinc-400 text-xs mb-6">Éclairage professionnel, fonds variés & retouche haute définition.</p>
+            <p class="text-zinc-400 text-xs mb-6">Éclairage professionnel, fonds variés &amp; retouche haute définition.</p>
 
             <ul class="space-y-3 text-sm">
               <li>
@@ -210,7 +232,7 @@
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
-                REELS & TIKTOK HD
+                REELS &amp; TIKTOK HD
               </span>
             </div>
             <h3 class="text-2xl font-bold text-white mb-2">VIDÉO CINEMATIC</h3>
@@ -230,7 +252,7 @@
                 <button type="button" onclick="selectFormula('Vidéo Cinematic - 1 MN (10 000 FCFA)')" class="w-full flex items-center justify-between p-4 rounded-xl bg-zinc-900/90 border border-amber-500/40 hover:border-amber-400 active:scale-[0.99] transition text-left">
                   <div>
                     <span class="font-bold text-white block">FORMAT 1 MINUTE (1 MN)</span>
-                    <span class="text-xs text-zinc-400">Montage complet & musique</span>
+                    <span class="text-xs text-zinc-400">Montage complet &amp; musique</span>
                   </div>
                   <span class="font-bold text-amber-400 text-base">10 000 FCFA &rarr;</span>
                 </button>
@@ -258,23 +280,23 @@
     </div>
   </section>
 
-  <!-- FORMULAIRE DE RÉSERVATION -->
+  <!-- 4. RÉSERVATION 100% AUTONOME SUR LE SITE -->
   <section id="reservation" class="py-20 px-4 border-t border-zinc-900">
     <div class="max-w-2xl mx-auto card-dark rounded-2xl p-6 sm:p-10 shadow-2xl">
       <div class="text-center mb-8">
         <h2 class="text-2xl sm:text-3xl font-bold gold-text mb-2">Réserver une Séance</h2>
-        <p class="text-zinc-400 text-sm">Remplissez ce formulaire pour enregistrer votre créneau et confirmer directement sur WhatsApp.</p>
+        <p class="text-zinc-400 text-sm">Réservez directement en ligne en quelques secondes. Vous recevez votre confirmation immédiate ici.</p>
       </div>
 
       <form id="booking-form" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nom & Prénom *</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nom &amp; Prénom *</label>
           <input type="text" id="client-name" required placeholder="Ex: Aminata Diallo" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-amber-400 focus:outline-none text-white text-sm" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Téléphone / WhatsApp *</label>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Téléphone *</label>
             <input type="tel" id="client-phone" required placeholder="Ex: 77 000 00 00" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-amber-400 focus:outline-none text-white text-sm" />
           </div>
           <div>
@@ -306,29 +328,46 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Détails / Quartier (si domicile)</label>
-          <textarea id="client-notes" rows="2" placeholder="Précisez l'heure souhaitée ou votre quartier..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-amber-400 focus:outline-none text-white text-sm"></textarea>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Heure souhaitée / Quartier (si domicile)</label>
+          <textarea id="client-notes" rows="2" placeholder="Ex: 16h00 ou quartier Keur Massar..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-amber-400 focus:outline-none text-white text-sm"></textarea>
         </div>
 
         <button type="submit" id="submit-booking-btn" class="w-full gold-gradient text-black font-bold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 hover:opacity-95 transition text-sm">
-          Confirmer sur WhatsApp
+          Valider ma Réservation
         </button>
-
-        <div id="booking-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs text-center space-y-3">
-          <p class="font-semibold text-sm">Réservation enregistrée ! Si WhatsApp ne s'est pas ouvert, appuyez ci-dessous :</p>
-          <a id="whatsapp-direct-link" href="#" class="block w-full py-3 rounded-lg bg-emerald-500 text-black font-bold text-sm">
-            Confirmer sur WhatsApp
-          </a>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="payWithWave()" class="px-4 py-2 rounded-lg bg-[#1dc4ff] text-black font-bold">
-              Payer par Wave
-            </button>
-            <button type="button" onclick="payWithOM()" class="px-4 py-2 rounded-lg bg-[#ff7900] text-black font-bold">
-              Payer par OM
-            </button>
-          </div>
-        </div>
       </form>
+
+      <!-- TICKET DE CONFIRMATION DIRECT SUR LE SITE -->
+      <div id="booking-ticket" class="hidden mt-6 p-6 rounded-2xl bg-zinc-900 border-2 border-amber-400/70 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold">Confirmation Officielle</span>
+            <h3 class="text-lg font-bold text-white">Réservation Enregistrée !</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+            CONFIRMÉ
+          </span>
+        </div>
+
+        <div id="ticket-details" class="text-xs text-zinc-300 space-y-1.5 bg-zinc-950 p-4 rounded-xl border border-zinc-800"></div>
+
+        <p class="text-xs text-zinc-400 text-center">
+          Notre équipe a reçu votre demande et vous contactera par téléphone. Vous pouvez aussi régler votre acompte maintenant :
+        </p>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="payWithWave()" class="py-2.5 px-3 rounded-xl bg-[#1dc4ff] text-black font-bold text-xs">
+            Payer par Wave
+          </button>
+          <button type="button" onclick="payWithOM()" class="py-2.5 px-3 rounded-xl bg-[#ff7900] text-black font-bold text-xs">
+            Payer par OM
+          </button>
+        </div>
+
+        <button type="button" onclick="resetBookingForm()" class="w-full py-2 text-xs text-zinc-400 hover:text-white underline">
+          Faire une nouvelle réservation
+        </button>
+      </div>
     </div>
   </section>
 
@@ -342,8 +381,9 @@
         </p>
       </div>
       <div class="space-y-2 text-xs text-zinc-300">
-        <p class="font-bold text-amber-400 uppercase tracking-wider mb-2">Adresse & Paiement</p>
+        <p class="font-bold text-amber-400 uppercase tracking-wider mb-2">Adresse &amp; Contacts</p>
         <p><strong>Adresse :</strong> Keur Massar Apix, Dakar</p>
+        <p><strong>Téléphone Studio :</strong> 76 540 94 45 / 78 101 25 64</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <button type="button" onclick="payWithWave()" class="px-3 py-1.5 rounded-lg bg-[#1dc4ff] text-black font-bold">
             Wave : 76 540 94 45
@@ -378,60 +418,118 @@
     </div>
   </footer>
 
-  <!-- MODAL ADMIN (PIN: 2026) -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto p-4">
-    <div class="max-w-xl mx-auto my-8 card-dark rounded-2xl p-6 relative">
-      <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl font-bold">&times;</button>
+  <!-- LIGHTBOX GALERIE PLEIN ÉCRAN (AGRANDISSEMENT DES PHOTOS) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-zinc-900 border border-zinc-700 text-white text-2xl flex items-center justify-center hover:border-amber-400">
+      &times;
+    </button>
+    <button onclick="prevLightbox()" class="absolute left-3 sm:left-6 z-10 w-10 h-10 rounded-full bg-zinc-900/90 border border-zinc-700 text-amber-400 text-xl flex items-center justify-center hover:border-amber-400">
+      &#10094;
+    </button>
+    <div class="max-w-4xl max-h-[85vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="Agrandissement" class="max-h-[78vh] w-auto rounded-xl object-contain border border-amber-500/30 shadow-2xl" />
+      <span id="lightbox-caption" class="mt-3 px-4 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30"></span>
+    </div>
+    <button onclick="nextLightbox()" class="absolute right-3 sm:right-6 z-10 w-10 h-10 rounded-full bg-zinc-900/90 border border-zinc-700 text-amber-400 text-xl flex items-center justify-center hover:border-amber-400">
+      &#10095;
+    </button>
+  </div>
+
+  <!-- TABLEAU DE BORD ADMINISTRATEUR COMPLET (PIN: 2026) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto my-4 card-dark rounded-2xl p-5 sm:p-8 relative">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-900 text-zinc-300 hover:text-white text-xl font-bold flex items-center justify-center">&times;</button>
 
       <!-- Écran PIN -->
-      <div id="admin-login-screen" class="py-6 text-center space-y-4">
-        <h3 class="text-xl font-bold gold-text">Espace Administrateur</h3>
-        <p class="text-xs text-zinc-400">Entrez le code PIN pour gérer vos photos et réservations</p>
+      <div id="admin-login-screen" class="py-10 text-center space-y-4">
+        <h3 class="text-2xl font-bold gold-text">Tableau de Bord Admin</h3>
+        <p class="text-xs text-zinc-400">Entrez votre code PIN pour accéder à la gestion complète</p>
         <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="Code PIN" class="w-48 mx-auto block text-center tracking-widest px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white" />
-        <button onclick="verifyAdminPin()" class="gold-gradient text-black font-bold px-6 py-2.5 rounded-xl text-sm">
-          Déverrouiller
+        <button onclick="verifyAdminPin()" class="gold-gradient text-black font-bold px-8 py-3 rounded-xl text-sm">
+          Connexion Admin
         </button>
         <p id="pin-error" class="text-red-400 text-xs hidden">Code PIN incorrect.</p>
       </div>
 
-      <!-- Tableau de bord Admin -->
+      <!-- Dashboard Complet -->
       <div id="admin-dashboard" class="hidden space-y-6">
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-          <h3 class="text-lg font-bold gold-text">Gestion ÉLÉGANCE STUDIO</h3>
-          <span id="supabase-badge" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-            Supabase Connecté
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+          <div>
+            <h3 class="text-xl font-bold gold-text">Tableau de Bord — ÉLÉGANCE STUDIO</h3>
+            <p class="text-xs text-zinc-400">Gestion des réservations, photos et vidéos cinématiques</p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold">
+            En ligne
           </span>
         </div>
 
-        <!-- 1. Ajout de photos -->
-        <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-          <h4 class="text-sm font-bold text-amber-400 uppercase">1. Ajouter des photos au portfolio</h4>
-          <select id="upload-category" class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white">
-            <option value="Studio">Studio</option>
-            <option value="Domicile">Domicile</option>
-            <option value="Mariage">Mariage</option>
-            <option value="Cinematic">Cinematic</option>
-          </select>
-          <input type="file" id="photo-files-input" accept="image/*" multiple class="w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-black" />
-          <button onclick="uploadPhotos()" id="upload-btn" class="w-full gold-gradient text-black font-bold py-2.5 rounded-lg text-sm">
-            Publier les photos sélectionnées
+        <!-- STATISTIQUES EN TEMPS RÉEL -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
+            <span class="text-[11px] text-zinc-400 uppercase">Réservations</span>
+            <p id="stat-bookings" class="text-2xl font-extrabold text-amber-400 mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
+            <span class="text-[11px] text-zinc-400 uppercase">Revenus Estimés</span>
+            <p id="stat-revenue" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1">0 F</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
+            <span class="text-[11px] text-zinc-400 uppercase">Photos</span>
+            <p id="stat-photos" class="text-2xl font-extrabold text-white mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-xl bg-zinc-900 border border-zinc-800">
+            <span class="text-[11px] text-zinc-400 uppercase">Vidéos Cinéma</span>
+            <p id="stat-videos" class="text-2xl font-extrabold text-amber-300 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- ONGLETS NAVIGATION -->
+        <div class="flex flex-wrap gap-2 border-b border-zinc-800 pb-3">
+          <button type="button" onclick="switchAdminTab('bookings')" id="tab-btn-bookings" class="px-4 py-2 rounded-lg text-xs font-bold gold-gradient text-black">
+            Réservations Clients
+          </button>
+          <button type="button" onclick="switchAdminTab('upload')" id="tab-btn-upload" class="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800">
+            + Ajouter Photos / Vidéos
+          </button>
+          <button type="button" onclick="switchAdminTab('media')" id="tab-btn-media" class="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800">
+            Gérer Photos &amp; Vidéos
+          </button>
+        </div>
+
+        <!-- ONGLET 1 : RÉSERVATIONS CLIENTS -->
+        <div id="admin-tab-bookings" class="space-y-3">
+          <div id="bookings-list" class="space-y-3 max-h-[60vh] overflow-y-auto text-xs text-zinc-300">
+            <p class="text-zinc-500">Aucune réservation enregistrée.</p>
+          </div>
+        </div>
+
+        <!-- ONGLET 2 : AJOUTER PHOTOS OU VIDÉOS CINÉMATIQUES -->
+        <div id="admin-tab-upload" class="hidden p-5 rounded-xl bg-zinc-900/90 border border-zinc-800 space-y-4">
+          <h4 class="text-sm font-bold text-amber-400 uppercase">Publier des Photos ou Vidéos Cinématiques</h4>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Choisir la section / catégorie :</label>
+            <select id="upload-category" class="w-full px-3 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white">
+              <option value="Studio">Photo — Studio</option>
+              <option value="Domicile">Photo — Domicile</option>
+              <option value="Mariage">Photo — Mariage</option>
+              <option value="Cinematic">Photo — Cinematic</option>
+              <option value="CinemaVideo">Vidéo — Réalisations Cinématographiques (Frère)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Sélectionner vos fichiers (Photos JPG/PNG ou Vidéos MP4/MOV) :</label>
+            <input type="file" id="photo-files-input" accept="image/*,video/*" multiple class="w-full text-xs text-zinc-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-black" />
+          </div>
+          <button onclick="uploadPhotos()" id="upload-btn" class="w-full gold-gradient text-black font-bold py-3 rounded-xl text-sm">
+            Publier maintenant
           </button>
           <p id="upload-status" class="text-xs font-medium"></p>
         </div>
 
-        <!-- 2. Photos publiées (Suppression possible) -->
-        <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-          <h4 class="text-sm font-bold text-amber-400 uppercase">2. Photos publiées (<span id="admin-photos-count">0</span>)</h4>
-          <div id="admin-photos-list" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto">
-            <p class="col-span-full text-xs text-zinc-500">Aucune photo publiée.</p>
-          </div>
-        </div>
-
-        <!-- 3. Liste des réservations -->
-        <div class="p-4 rounded-xl bg-zinc-900/80 border border-zinc-800 space-y-3">
-          <h4 class="text-sm font-bold text-amber-400 uppercase">3. Réservations Clients (<span id="bookings-count">0</span>)</h4>
-          <div id="bookings-list" class="space-y-2 max-h-64 overflow-y-auto text-xs text-zinc-300">
-            <p class="text-zinc-500">Aucune réservation enregistrée.</p>
+        <!-- ONGLET 3 : GÉRER PHOTOS & VIDÉOS -->
+        <div id="admin-tab-media" class="hidden space-y-3">
+          <div id="admin-photos-list" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[60vh] overflow-y-auto">
+            <p class="col-span-full text-xs text-zinc-500">Aucun média publié.</p>
           </div>
         </div>
       </div>
@@ -442,10 +540,16 @@
     const SUPABASE_URL = "https://poxycmjqdpdloutijeao.supabase.co";
     const SUPABASE_KEY = "sb_publishable_gzeLckTRk9w3xMF82Li-hg_x2AJ4hVU";
     const ADMIN_PIN = "2026";
-    const WHATSAPP_NUMBER = "221765409445";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let allPhotos = [];
+    let allMedia = [];
+    let currentFilteredPhotos = [];
+    let currentLightboxIndex = 0;
+
+    function isVideoFile(url) {
+      if (!url) return false;
+      return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url);
+    }
 
     function copyTextFallback(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -455,13 +559,13 @@
 
     function payWithWave() {
       copyTextFallback("765409445");
-      alert("Numéro Wave copié : 76 540 94 45\n\nVous allez être redirigé vers l'application Wave. Collez simplement le numéro pour envoyer votre acompte.");
+      alert("Numéro Wave copié : 76 540 94 45\n\nVous allez être redirigé vers l'application Wave.");
       window.location.href = "wave://";
     }
 
     function payWithOM() {
       copyTextFallback("781012564");
-      alert("Numéro Orange Money copié : 78 101 25 64\n\nVous allez être redirigé vers Max it / Orange Money. Collez simplement le numéro pour envoyer votre acompte.");
+      alert("Numéro Orange Money copié : 78 101 25 64\n\nVous allez être redirigé vers Max it / Orange Money.");
       window.location.href = "maxit://";
     }
 
@@ -480,6 +584,7 @@
 
     async function loadGallery() {
       const grid = document.getElementById('gallery-grid');
+      const cinemaGrid = document.getElementById('cinema-grid');
       try {
         const { data, error } = await sb
           .from('photos')
@@ -487,27 +592,36 @@
           .order('created_at', { ascending: false });
 
         if (error) throw error;
-        allPhotos = data || [];
+        allMedia = data || [];
         renderGallery('Tous');
-        renderAdminPhotos();
+        renderCinemaSection();
+        renderAdminMedia();
+        updateAdminStats();
       } catch (err) {
         console.error(err);
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-red-400 text-xs">Erreur de connexion Supabase : ${err.message}</div>`;
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-red-400 text-xs">Erreur de connexion : ${err.message}</div>`;
+        cinemaGrid.innerHTML = '';
       }
     }
 
     function renderGallery(category) {
       const grid = document.getElementById('gallery-grid');
-      const filtered = category === 'Tous' ? allPhotos : allPhotos.filter(p => p.category === category);
+      const photosOnly = allMedia.filter(item => !isVideoFile(item.url) && item.category !== 'CinemaVideo');
+      currentFilteredPhotos = category === 'Tous' ? photosOnly : photosOnly.filter(p => p.category === category);
 
-      if (!filtered.length) {
+      if (!currentFilteredPhotos.length) {
         grid.innerHTML = '<div class="col-span-full text-center py-10 text-zinc-500 text-sm">Aucune photo dans cette catégorie pour le moment.</div>';
         return;
       }
 
-      grid.innerHTML = filtered.map(photo => `
-        <div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800">
+      grid.innerHTML = currentFilteredPhotos.map((photo, index) => `
+        <div onclick="openLightbox(${index})" class="cursor-pointer group relative aspect-[4/5] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-amber-400 transition">
           <img src="${photo.url}" alt="${photo.category}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+            <span class="opacity-0 group-hover:opacity-100 px-3 py-1 rounded-full bg-black/80 text-amber-400 text-xs font-semibold transition">
+              Agrandir
+            </span>
+          </div>
           <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-black/75 text-amber-400 border border-amber-500/30">
             ${photo.category}
           </span>
@@ -515,30 +629,58 @@
       `).join('');
     }
 
-    function renderAdminPhotos() {
-      const list = document.getElementById('admin-photos-list');
-      const count = document.getElementById('admin-photos-count');
-      if (!list || !count) return;
-      count.textContent = allPhotos.length;
+    function renderCinemaSection() {
+      const cinemaGrid = document.getElementById('cinema-grid');
+      const videos = allMedia.filter(item => isVideoFile(item.url) || item.category === 'CinemaVideo');
 
-      if (!allPhotos.length) {
-        list.innerHTML = '<p class="col-span-full text-xs text-zinc-500">Aucune photo publiée.</p>';
+      if (!videos.length) {
+        cinemaGrid.innerHTML = `
+          <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-zinc-400 text-sm">
+            Aucune vidéo cinématique publiée pour le moment. Ajoutez vos réalisations depuis l'espace <strong>Admin &rarr; + Ajouter Photos / Vidéos</strong>.
+          </div>
+        `;
         return;
       }
 
-      list.innerHTML = allPhotos.map(p => `
-        <div class="relative aspect-square rounded-lg overflow-hidden border border-zinc-800">
-          <img src="${p.url}" class="w-full h-full object-cover" />
-          <button onclick="deletePhoto(${p.id})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold">
-            Suppr.
-          </button>
+      cinemaGrid.innerHTML = videos.map(v => `
+        <div class="card-dark rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div class="aspect-video bg-black relative">
+            <video src="${v.url}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Réalisation Cinématique</span>
+            <span class="text-[11px] text-zinc-400">HD</span>
+          </div>
         </div>
       `).join('');
     }
 
-    async function deletePhoto(id) {
-      const { error } = await sb.from('photos').delete().eq('id', id);
-      if (!error) await loadGallery();
+    // LIGHTBOX PLEIN ÉCRAN
+    function openLightbox(index) {
+      if (!currentFilteredPhotos.length) return;
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function prevLightbox() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + currentFilteredPhotos.length) % currentFilteredPhotos.length;
+      updateLightboxContent();
+    }
+
+    function nextLightbox() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % currentFilteredPhotos.length;
+      updateLightboxContent();
+    }
+
+    function updateLightboxContent() {
+      const item = currentFilteredPhotos[currentLightboxIndex];
+      document.getElementById('lightbox-img').src = item.url;
+      document.getElementById('lightbox-caption').textContent = `${item.category} (${currentLightboxIndex + 1} / ${currentFilteredPhotos.length})`;
     }
 
     function filterGallery(category) {
@@ -552,8 +694,12 @@
       renderGallery(category);
     }
 
-    document.getElementById('booking-form').addEventListener('submit', (e) => {
+    // RÉSERVATION 100% AUTONOME SUR LE SITE
+    document.getElementById('booking-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('submit-booking-btn');
+      btn.disabled = true;
+      btn.textContent = 'Enregistrement en cours...';
 
       const payload = {
         name: document.getElementById('client-name').value.trim(),
@@ -563,26 +709,34 @@
         notes: document.getElementById('client-notes').value.trim()
       };
 
-      const msg = encodeURIComponent(
-        `Bonjour ÉLÉGANCE STUDIO, je souhaite confirmer ma réservation :\n` +
-        `• Nom : ${payload.name}\n` +
-        `• Téléphone : ${payload.phone}\n` +
-        `• Formule : ${payload.formula}\n` +
-        `• Date : ${payload.date}\n` +
-        (payload.notes ? `• Détails : ${payload.notes}` : '')
-      );
+      try {
+        const { error } = await sb.from('bookings').insert([payload]);
+        if (error) throw error;
 
-      const directWhatsAppUrl = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${msg}`;
-      document.getElementById('whatsapp-direct-link').href = directWhatsAppUrl;
-      document.getElementById('booking-feedback').classList.remove('hidden');
-
-      // Sauvegarde Supabase en arrière-plan sans bloquer l'ouverture de WhatsApp
-      sb.from('bookings').insert([payload]).then(() => {}).catch(() => {});
-
-      // Ouverture directe immédiate de l'application WhatsApp
-      window.location.href = directWhatsAppUrl;
+        document.getElementById('booking-form').classList.add('hidden');
+        document.getElementById('ticket-details').innerHTML = `
+          <p><strong>Client :</strong> ${payload.name}</p>
+          <p><strong>Téléphone :</strong> ${payload.phone}</p>
+          <p><strong>Formule :</strong> <span class="text-amber-400 font-semibold">${payload.formula}</span></p>
+          <p><strong>Date :</strong> ${payload.date}</p>
+          ${payload.notes ? `<p><strong>Détails :</strong> ${payload.notes}</p>` : ''}
+        `;
+        document.getElementById('booking-ticket').classList.remove('hidden');
+      } catch (err) {
+        alert("Erreur lors de l'enregistrement : " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Valider ma Réservation';
+      }
     });
 
+    function resetBookingForm() {
+      document.getElementById('booking-form').reset();
+      document.getElementById('booking-ticket').classList.add('hidden');
+      document.getElementById('booking-form').classList.remove('hidden');
+    }
+
+    // TABLEAU DE BORD ADMINISTRATEUR
     function openAdminModal() {
       document.getElementById('admin-modal').classList.remove('hidden');
     }
@@ -597,10 +751,58 @@
         document.getElementById('admin-login-screen').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
         loadBookings();
-        renderAdminPhotos();
+        renderAdminMedia();
+        updateAdminStats();
       } else {
         document.getElementById('pin-error').classList.remove('hidden');
       }
+    }
+
+    function switchAdminTab(tabName) {
+      ['bookings', 'upload', 'media'].forEach(name => {
+        document.getElementById(`admin-tab-${name}`).classList.add('hidden');
+        document.getElementById(`tab-btn-${name}`).className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-300 border border-zinc-800';
+      });
+      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).className = 'px-4 py-2 rounded-lg text-xs font-bold gold-gradient text-black';
+    }
+
+    function updateAdminStats() {
+      const photosCount = allMedia.filter(m => !isVideoFile(m.url) && m.category !== 'CinemaVideo').length;
+      const videosCount = allMedia.filter(m => isVideoFile(m.url) || m.category === 'CinemaVideo').length;
+      document.getElementById('stat-photos').textContent = photosCount;
+      document.getElementById('stat-videos').textContent = videosCount;
+    }
+
+    function renderAdminMedia() {
+      const list = document.getElementById('admin-photos-list');
+      if (!list) return;
+
+      if (!allMedia.length) {
+        list.innerHTML = '<p class="col-span-full text-xs text-zinc-500">Aucun média publié.</p>';
+        return;
+      }
+
+      list.innerHTML = allMedia.map(item => {
+        const isVid = isVideoFile(item.url) || item.category === 'CinemaVideo';
+        return `
+          <div class="relative aspect-square rounded-xl overflow-hidden border border-zinc-800 bg-black">
+            ${isVid
+              ? `<video src="${item.url}" class="w-full h-full object-cover"></video><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-amber-500 text-black text-[9px] font-bold">VIDÉO</span>`
+              : `<img src="${item.url}" class="w-full h-full object-cover" /><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-amber-400 text-[9px] font-bold">${item.category}</span>`
+            }
+            <button onclick="deletePhoto(${item.id})" class="absolute top-1.5 right-1.5 bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-bold shadow">
+              Suppr.
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deletePhoto(id) {
+      if (!confirm("Supprimer cet élément du site ?")) return;
+      const { error } = await sb.from('photos').delete().eq('id', id);
+      if (!error) await loadGallery();
     }
 
     async function uploadPhotos() {
@@ -611,13 +813,13 @@
 
       if (!input.files.length) {
         status.className = 'text-xs text-red-400';
-        status.textContent = 'Sélectionnez au moins une photo.';
+        status.textContent = 'Sélectionnez au moins une photo ou une vidéo.';
         return;
       }
 
       btn.disabled = true;
       status.className = 'text-xs text-amber-400';
-      status.textContent = 'Envoi en cours vers Supabase...';
+      status.textContent = 'Envoi en cours vers le serveur...';
 
       try {
         for (let i = 0; i < input.files.length; i++) {
@@ -627,18 +829,18 @@
 
           const { error: uploadErr } = await sb.storage
             .from('portfolio')
-            .upload(fileName, file, { contentType: file.type || 'image/jpeg', upsert: true });
-          if (uploadErr) throw new Error('Storage : ' + uploadErr.message);
+            .upload(fileName, file, { contentType: file.type || 'application/octet-stream', upsert: true });
+          if (uploadErr) throw new Error(uploadErr.message);
 
           const { data: urlData } = sb.storage.from('portfolio').getPublicUrl(fileName);
           const { error: dbErr } = await sb
             .from('photos')
             .insert([{ url: urlData.publicUrl, category }]);
-          if (dbErr) throw new Error('Base de données : ' + dbErr.message);
+          if (dbErr) throw new Error(dbErr.message);
         }
 
         status.className = 'text-xs text-emerald-400 font-semibold';
-        status.textContent = 'Photos publiées avec succès !';
+        status.textContent = 'Publication réussie !';
         input.value = '';
         await loadGallery();
       } catch (err) {
@@ -649,28 +851,56 @@
       }
     }
 
+    function extractPrice(formulaText) {
+      const match = (formulaText || '').match(/(\d[\d\s]*)\s*FCFA/i);
+      if (!match) return 0;
+      return parseInt(match[1].replace(/\s+/g, ''), 10) || 0;
+    }
+
     async function loadBookings() {
       const list = document.getElementById('bookings-list');
-      const count = document.getElementById('bookings-count');
       try {
         const { data, error } = await sb.from('bookings').select('*').order('created_at', { ascending: false });
         if (error) throw error;
-        count.textContent = data.length;
-        if (!data.length) return;
+
+        document.getElementById('stat-bookings').textContent = data.length;
+        const totalRevenue = data.reduce((sum, b) => sum + extractPrice(b.formula), 0);
+        document.getElementById('stat-revenue').textContent = totalRevenue.toLocaleString('fr-FR') + ' F';
+
+        if (!data.length) {
+          list.innerHTML = '<p class="text-zinc-500">Aucune réservation enregistrée.</p>';
+          return;
+        }
 
         list.innerHTML = data.map(b => `
-          <div class="p-3 rounded-lg bg-zinc-950 border border-zinc-800 space-y-1">
-            <div class="flex justify-between font-bold text-white">
-              <span>${b.name}</span>
-              <span class="text-amber-400">${b.date}</span>
+          <div class="p-4 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm">${b.name}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">${b.date}</span>
+              </div>
+              <p class="text-amber-300 font-medium">${b.formula}</p>
+              <p class="text-zinc-400">Tél : <strong class="text-zinc-200">${b.phone}</strong> ${b.notes ? '— ' + b.notes : ''}</p>
             </div>
-            <p class="text-amber-300">${b.formula}</p>
-            <p class="text-zinc-400">Tél : ${b.phone} ${b.notes ? '— ' + b.notes : ''}</p>
+            <div class="flex items-center gap-2">
+              <a href="tel:${b.phone}" class="px-3 py-2 rounded-lg bg-emerald-500 text-black font-bold text-xs">
+                Appeler
+              </a>
+              <button onclick="deleteBooking(${b.id})" class="px-3 py-2 rounded-lg bg-red-600/20 text-red-400 border border-red-600/40 font-bold text-xs">
+                Suppr.
+              </button>
+            </div>
           </div>
         `).join('');
       } catch (err) {
         console.error(err);
       }
+    }
+
+    async function deleteBooking(id) {
+      if (!confirm("Supprimer cette réservation ?")) return;
+      const { error } = await sb.from('bookings').delete().eq('id', id);
+      if (!error) await loadBookings();
     }
 
     loadGallery();
