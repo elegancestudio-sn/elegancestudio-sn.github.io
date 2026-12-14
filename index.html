@@ -287,10 +287,10 @@
           Confirmer ma Réservation
         </button>
 
-        <div id="booking-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs text-center space-y-2">
+        <div id="booking-feedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs text-center space-y-2.5">
           <p class="font-semibold">Votre réservation est bien enregistrée !</p>
-          <a id="whatsapp-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-block px-4 py-2 rounded-lg bg-emerald-500 text-black font-bold">
-            Envoyer le récapitulatif sur WhatsApp
+          <a id="whatsapp-direct-link" href="#" class="inline-block px-5 py-2.5 rounded-lg bg-emerald-500 text-black font-bold">
+            Ouvrir WhatsApp pour confirmer
           </a>
         </div>
       </form>
@@ -311,10 +311,24 @@
         <p><strong>Adresse :</strong> Keur Massar Apix, Dakar</p>
         <p><strong>Wave / Orange Money :</strong> 76 540 94 45 / 78 101 25 64</p>
       </div>
-      <div class="space-y-1.5 text-xs text-zinc-300">
-        <p class="font-bold text-amber-400 uppercase tracking-wider mb-2">Réseaux Sociaux</p>
-        <p><strong>Instagram :</strong> Elegance studio</p>
-        <p><strong>TikTok :</strong> Elegance studio</p>
+      <div class="space-y-2.5 text-xs text-zinc-300">
+        <p class="font-bold text-amber-400 uppercase tracking-wider mb-2">Suivez-nous</p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://www.instagram.com/elegance_photography_sn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-900 border border-amber-500/30 hover:border-amber-400 text-white transition">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@elegance_photography_sn</span>
+          </a>
+          <a href="https://www.tiktok.com/@elegance_studio_sn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zinc-900 border border-amber-500/30 hover:border-amber-400 text-white transition">
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>@elegance_studio_sn</span>
+          </a>
+        </div>
       </div>
     </div>
     <div class="max-w-6xl mx-auto mt-8 pt-6 border-t border-zinc-900 text-center text-xs text-zinc-500">
@@ -383,7 +397,6 @@
   </div>
 
   <script>
-    // REMPLACE SUPABASE_KEY PAR TA CLÉ "anon public" (commençant par eyJ...) SI L'ERREUR INDIQUE INVALID API KEY
     const SUPABASE_URL = "https://poxycmjqdpdloutijeao.supabase.co";
     const SUPABASE_KEY = "sb_publishable_gzeLckTRk9w3xMF82Li-hg_x2AJ4hVU";
     const ADMIN_PIN = "2026";
@@ -507,12 +520,15 @@
         (payload.notes ? `• Détails : ${payload.notes}` : '')
       );
 
+      const directAppUrl = `whatsapp://send?phone=${WHATSAPP_NUMBER}&text=${msg}`;
       const waLink = document.getElementById('whatsapp-direct-link');
-      waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      waLink.href = directAppUrl;
 
       document.getElementById('booking-feedback').classList.remove('hidden');
       btn.disabled = false;
       btn.textContent = 'Confirmer ma Réservation';
+
+      window.location.href = directAppUrl;
     });
 
     function openAdminModal() {
